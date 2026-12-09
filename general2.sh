@@ -183,8 +183,9 @@ case $ROM in
     echo "Project-PenguinOS"
     kernel_aospa="yes"
     repo_url="https://github.com/Project-PenguinOS/manifest"
+    local_manifest="https://github.com/aospa-slab/local_manifests"
     repo_branch="celerity"
-    manifest_branch="17_Project-PenguinOS"
+    manifest_branch="calcite"
     l_cmd=""
     BUILD_CMD="brunch penguin_$DEV-cp2a-$VARIANT"
     ;;
