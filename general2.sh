@@ -293,7 +293,7 @@ for_PenguinOS() {
          fi
       
          echo "Cloning the sepolicy_vndr repository..."
-         git clone --depth 1 https://github.com/AOSPA/android_device_qcom_sepolicy_vndr -b calcite "$TARGET_DIR"
+         git clone --depth 1 https://github.com/aospa-slab/android_device_qcom_sepolicy_vndr -b calcite-bengal "$TARGET_DIR"
          # Verify the cloning result
          if [ -f "$TARGET_FILE" ]; then
             echo "✓ Success! SEPolicy.mk is now available."
@@ -327,39 +327,39 @@ EOF
       else 
          echo "✓ $DST/perf/2.3/Android.bp file found. No action required."
       fi
-      rm -rf vendor/qcom/opensource/commonsys/nfc
-      sed -i 's/\bconstexpr\b/is_constexpr/g' kernel/xiaomi/fog/scripts/unifdef.c
+      ##rm -rf vendor/qcom/opensource/commonsys/nfc
+      ##sed -i 's/\bconstexpr\b/is_constexpr/g' kernel/xiaomi/fog/scripts/unifdef.c
       #rm kernel/xiaomi/fog/include/uapi/linux/ion.h && cp -a kernel/xiaomi/fog/drivers/staging/android/uapi/ion.h kernel/xiaomi/fog/include/uapi/linux/
       #rm kernel/xiaomi/fog/include/uapi/linux/msm_ion.h && cp -a kernel/xiaomi/fog/drivers/staging/android/uapi/msm_ion.h kernel/xiaomi/fog/include/uapi/linux/msm_ion.h
       #mv kernel/xiaomi/fog/Androidbp kernel/xiaomi/fog/Android.bp
       #sed -i 's/(a2dp\.bt_decoder_format == AUDIO_FORMAT_AAC) ||/(a2dp.bt_decoder_format == (codec_t)AUDIO_FORMAT_AAC) ||/g' vendor/qcom/opensource/audio-hal/primary-hal/hal/audio_extn/a2dp.c
-      curl -LO https://github.com/AOSPA/android_device_qcom_common/raw/62eff19733a338b4018b06381ad7c8a9edee62a4/vendor/media/include/fastcv.h
-      mv fastcv.h hardware/qcom/media/mm-video-v4l2/vidc/venc/inc/
+      ##curl -LO https://github.com/AOSPA/android_device_qcom_common/raw/62eff19733a338b4018b06381ad7c8a9edee62a4/vendor/media/include/fastcv.h
+      ##mv fastcv.h hardware/qcom/media/mm-video-v4l2/vidc/venc/inc/
       #sepolicy
       curl -LO https://github.com/SourceLab081/uploadz/releases/download/v0.2.3/gemini-check2FolderConflictSepolicy.py
       python3 gemini-check2FolderConflictSepolicy.py
       . fix_bengal_conflicts.sh
-      echo ' -> comment line 83-83 in device/qcom/sepolicy_vndr/generic/vendor/common/service_contexts'
-      sed -i '83,83 { /^#/! s/^/# / }' device/qcom/sepolicy_vndr/generic/vendor/common/service_contexts
-      echo ' -> comment line 76-76 in device/qcom/sepolicy_vndr/qva/vendor/common/service_contexts'
-      sed -i '76,76 { /^#/! s/^/# / }' device/qcom/sepolicy_vndr/qva/vendor/common/service_contexts
-      sed -i '5,5 { /^#/! s/^/# / }' device/qcom/sepolicy/generic/product/private/isolated_compute_app.te
-      sed -i 's/type vendor_qms_service, service_manager_type;/type vendor_qms_service, vndservice_manager_type;/g' device/qcom/sepolicy_vndr/generic/vendor/common/service.te 
-      wget https://github.com/SourceLab081/uploadz/releases/download/v0.2.7/sepolicy_new.tar.xz 
-      rm -rf device/xiaomi/fog/sepolicy/* && tar xJf sepolicy_new.tar.xz -C device/xiaomi/fog/sepolicy/
-      rm hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib/Android.mk
-      rm -rf vendor/qcom/opensource/commonsys/nfc
-      file_bp=hardware/qcom/media/mm-video-v4l2/vidc/venc/Android.bp
-      if ! grep -q 'name: "fastcv_headers"' $file_bp; then
-cat >> $file_bp <<'EOF'
+      #echo ' -> comment line 83-83 in device/qcom/sepolicy_vndr/generic/vendor/common/service_contexts'
+      #sed -i '83,83 { /^#/! s/^/# / }' device/qcom/sepolicy_vndr/generic/vendor/common/service_contexts
+      #echo ' -> comment line 76-76 in device/qcom/sepolicy_vndr/qva/vendor/common/service_contexts'
+      #sed -i '76,76 { /^#/! s/^/# / }' device/qcom/sepolicy_vndr/qva/vendor/common/service_contexts
+      #sed -i '5,5 { /^#/! s/^/# / }' device/qcom/sepolicy/generic/product/private/isolated_compute_app.te
+      #sed -i 's/type vendor_qms_service, service_manager_type;/type vendor_qms_service, vndservice_manager_type;/g' device/qcom/sepolicy_vndr/generic/vendor/common/service.te 
+      #wget https://github.com/SourceLab081/uploadz/releases/download/v0.2.7/sepolicy_new.tar.xz 
+      #rm -rf device/xiaomi/fog/sepolicy/* && tar xJf sepolicy_new.tar.xz -C device/xiaomi/fog/sepolicy/
+      #rm hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib/Android.mk
+      #rm -rf vendor/qcom/opensource/commonsys/nfc
+      #file_bp=hardware/qcom/media/mm-video-v4l2/vidc/venc/Android.bp
+      #if ! grep -q 'name: "fastcv_headers"' $file_bp; then
+#cat >> $file_bp <<'EOF'
 
-cc_library_headers {
-    name: "fastcv_headers",
-    export_include_dirs: ["inc"],
-    vendor: true,
-}
-EOF
-fi
+#cc_library_headers {
+#    name: "fastcv_headers",
+ #   export_include_dirs: ["inc"],
+ #   vendor: true,
+#}
+#EOF
+#fi
    fi
 }
 
@@ -638,9 +638,9 @@ cmd_before_envsetup() {
    
    if [ ! -f kernel/xiaomi/fog/arch/arm64/configs/vendor/fog-perf_defconfig ]; then
       #rm -rf kernel/xiaomi/fog && 
-      info "Clone the kernel" 
+      #info "Clone the kernel" 
       if [ "$kernel_aospa" = "yes" ]; then
-         git clone  -b fog_new_aospa --depth 1 --recurse-submodules https://github.com/SourceLab081/greenforce kernel/xiaomi/fog
+         git clone  -b calcite-motregen --depth 1 --recurse-submodules https://github.com/aospa-slab/kernel_fog kernel/xiaomi/fog
       else   
          git clone  -b fog_new --depth 1 --recurse-submodules https://github.com/SourceLab081/greenforce kernel/xiaomi/fog
       fi 
