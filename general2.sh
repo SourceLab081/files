@@ -340,6 +340,7 @@ EOF
       curl -LO https://github.com/SourceLab081/uploadz/releases/download/v0.2.3/gemini-check2FolderConflictSepolicy.py
       python3 gemini-check2FolderConflictSepolicy.py
       . fix_bengal_conflicts.sh
+      rm hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib/Android.mk
       #echo ' -> comment line 83-83 in device/qcom/sepolicy_vndr/generic/vendor/common/service_contexts'
       #sed -i '83,83 { /^#/! s/^/# / }' device/qcom/sepolicy_vndr/generic/vendor/common/service_contexts
       #echo ' -> comment line 76-76 in device/qcom/sepolicy_vndr/qva/vendor/common/service_contexts'
