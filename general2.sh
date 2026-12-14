@@ -205,7 +205,7 @@ case $ROM in
   HertzifyOS)
     echo "HertzifyOS"
     repo_url="https://github.com/HertzifyOS/android_manifest.git"
-    repo_branch="17"
+    repo_branch="17t"
     manifest_branch="17-HertzifyOS"
     l_cmd="lunch hertzify_$DEV-cp2a-$VARIANT"
     BUILD_CMD="mka bacon"
