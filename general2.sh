@@ -75,6 +75,7 @@ local_manifest="https://github.com/SourceLab081/local_manifests"
 case $ROM in
   LumineDroid)
     echo "LumineDroid"
+    VARIANT="userdebug"
     repo_url="https://github.com/LumineDroid/platform_manifest"
     repo_branch="camellia"
     manifest_branch="17-LumineDroid"
@@ -134,6 +135,7 @@ case $ROM in
   AOSPA)
     echo "Paranoid Android AOSPA"
     kernel_aospa="yes"
+    VARIANT="userdebug"
     repo_url="https://github.com/AOSPA/manifest"
     repo_branch="calcite"
     #repo_url="https://github.com/ArcvelleOS/manifest"
@@ -182,6 +184,7 @@ case $ROM in
   PenguinOS)
     echo "Project-PenguinOS"
     kernel_aospa="yes"
+    VARIANT="userdebug"
     repo_url="https://github.com/Project-PenguinOS/manifest"
     local_manifest="https://github.com/aospa-slab/local_manifests"
     repo_branch="celerity"
