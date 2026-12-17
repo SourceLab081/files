@@ -73,6 +73,16 @@ job_start() {
 local_manifest="https://github.com/SourceLab081/local_manifests"
 
 case $ROM in
+  LightningOS)
+    echo "LightningOS"
+    VARIANT="user"
+    repo_url="https://github.com/LightningOS-AOSP/manifest"
+    repo_branch="1.1"
+    manifest_branch="17-LightningOS"
+    l_cmd="strike $DEV $VARIANT"
+    #l_cmd="lunch $DEV-bp4a-$VARIANT"
+    BUILD_CMD="lightning b"
+    ;;
   LumineDroid)
     echo "LumineDroid"
     VARIANT="userdebug"
