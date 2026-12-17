@@ -492,6 +492,10 @@ for_HertzifyOS() {
 }
 
 for_shinkai() {
+   if [ "$ROM" = "CharaROM" ]; then
+      wget -O frameworks/base/core/java/android/security/trickystore/CertificateHacker.java https://github.com/SourceLab081/uploadz/releases/download/v0.2.7/CertificateHacker.java
+   fi
+   
    if [ "$ROM" = "Shinkai" ]; then
       MK=build/make/target/product/media_product.mk
       if ! grep -q "^#PRODUCT_PACKAGES += \\\\$" "$MK"; then
