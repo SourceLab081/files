@@ -317,31 +317,6 @@ for_PenguinOS() {
          fi
       fi
 
-      #2. Fix for error "libqti-perfd-client_system" depends on undefined module "vendor.qti.hardware.perf@2.2" and ..."vendor.qti.hardware.perf@2.3"
-      SRC=bckp_/android_vendor_aospa-calcite/interfaces/qcom
-      DST=vendor/aospa/interfaces/qcom
-      
-      if [ ! -f "$DST/perf/2.3/Android.bp" ]; then
-         mkdir bckp_
-         curl -LO https://github.com/AOSPA/android_vendor_aospa/archive/refs/heads/calcite.zip
-         unzip calcite.zip -d bckp_/
-         cp -a "$SRC/perf" "$DST/"
-         if ! grep -Fq 'ca3830177c6813da7219ffa8fd4bf2ffc161f9d10bcbb08b334a93838974f852 vendor.qti.hardware.perf@2.3::IPerf' "$DST/current.txt"; then
-            cat >> "$DST/current.txt" <<'EOF'
-
-## perf
-3b62e5f205de632f6c1d6b46d01a2945b5a855ec4a98247515ce8d14b51a4fa3 vendor.qti.hardware.perf@1.0::IPerf
-517008020b188864935535fa5c9ab30c686d01a4e7559659658d61b78fcd7cd1 vendor.qti.hardware.perf@2.0::IPerf
-429bbf6c78faecc882e6d39ea05329be9519b3ae547448ec3cc5c2393b918740 vendor.qti.hardware.perf@2.1::IPerf
-d5308ed1c730c17c0ae57de676255eb68f48846b5e976fccc1b046755e015a2e vendor.qti.hardware.perf@2.1::IPerfCallback
-dd76694de5ef346703b450dc96e6c96e274caacb52fba60ad52cb69352467040 vendor.qti.hardware.perf@2.2::IPerf
-ca3830177c6813da7219ffa8fd4bf2ffc161f9d10bcbb08b334a93838974f852 vendor.qti.hardware.perf@2.3::IPerf
-EOF
-         fi
-         rm -rf bckp_/android_vendor_aospa-calcite calcite.zip
-      else 
-         echo "✓ $DST/perf/2.3/Android.bp file found. No action required."
-      fi
       ##rm -rf vendor/qcom/opensource/commonsys/nfc
       ##sed -i 's/\bconstexpr\b/is_constexpr/g' kernel/xiaomi/fog/scripts/unifdef.c
       #rm kernel/xiaomi/fog/include/uapi/linux/ion.h && cp -a kernel/xiaomi/fog/drivers/staging/android/uapi/ion.h kernel/xiaomi/fog/include/uapi/linux/
@@ -410,7 +385,33 @@ for_PenguinOS2() {
             echo "x Failure: The repository was successfully cloned, but SEPolicy.mk is still missing."
          fi
       fi
+
+      #2. Fix for error "libqti-perfd-client_system" depends on undefined module "vendor.qti.hardware.perf@2.2" and ..."vendor.qti.hardware.perf@2.3"
+      SRC=bckp_/android_vendor_aospa-calcite/interfaces/qcom
+      DST=vendor/aospa/interfaces/qcom
       
+      if [ ! -f "$DST/perf/2.3/Android.bp" ]; then
+         mkdir bckp_
+         curl -LO https://github.com/AOSPA/android_vendor_aospa/archive/refs/heads/calcite.zip
+         unzip calcite.zip -d bckp_/
+         cp -a "$SRC/perf" "$DST/"
+         if ! grep -Fq 'ca3830177c6813da7219ffa8fd4bf2ffc161f9d10bcbb08b334a93838974f852 vendor.qti.hardware.perf@2.3::IPerf' "$DST/current.txt"; then
+            cat >> "$DST/current.txt" <<'EOF'
+
+## perf
+3b62e5f205de632f6c1d6b46d01a2945b5a855ec4a98247515ce8d14b51a4fa3 vendor.qti.hardware.perf@1.0::IPerf
+517008020b188864935535fa5c9ab30c686d01a4e7559659658d61b78fcd7cd1 vendor.qti.hardware.perf@2.0::IPerf
+429bbf6c78faecc882e6d39ea05329be9519b3ae547448ec3cc5c2393b918740 vendor.qti.hardware.perf@2.1::IPerf
+d5308ed1c730c17c0ae57de676255eb68f48846b5e976fccc1b046755e015a2e vendor.qti.hardware.perf@2.1::IPerfCallback
+dd76694de5ef346703b450dc96e6c96e274caacb52fba60ad52cb69352467040 vendor.qti.hardware.perf@2.2::IPerf
+ca3830177c6813da7219ffa8fd4bf2ffc161f9d10bcbb08b334a93838974f852 vendor.qti.hardware.perf@2.3::IPerf
+EOF
+         fi
+         rm -rf bckp_/android_vendor_aospa-calcite calcite.zip
+      else 
+         echo "✓ $DST/perf/2.3/Android.bp file found. No action required."
+      fi
+
       #Fix for error device/qcom/sepolicy_vndr/SEPolicy.mk:4: error: BOARD_SYSTEM_EXT_PREBUILT_DIR is obsolete. Use BOARD_SYSTEM_EXT_SEPOLICY_PREBUILT_DIRS instead.
       mk_file=$TARGET_FILE
       if grep -q "BOARD_SYSTEM_EXT_PREBUILT_DIR" "$mk_file" || grep -q "BOARD_PRODUCT_PREBUILT_DIR" "$mk_file"; then
