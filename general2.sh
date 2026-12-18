@@ -83,6 +83,7 @@ case $ROM in
     #l_cmd="lunch $DEV-bp4a-$VARIANT"
     BUILD_CMD="lightning b"
     ;;
+    
   LumineDroid)
     echo "LumineDroid"
     VARIANT="userdebug"
@@ -198,7 +199,7 @@ case $ROM in
     repo_url="https://github.com/Project-PenguinOS/manifest"
     local_manifest="https://github.com/aospa-slab/local_manifests"
     repo_branch="celerity"
-    manifest_branch="calcite"
+    manifest_branch="pengu-shadedark"
     l_cmd=""
     BUILD_CMD="brunch penguin_$DEV-cp2a-$VARIANT"
     ;;
